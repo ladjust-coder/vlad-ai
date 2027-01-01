@@ -1,2 +1,2 @@
-# vlad-ai
+# Vlad-ai
 Personal AI assistant with long-term memory
