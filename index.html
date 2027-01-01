@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLAD AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    background: #101114;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.app {
+    max-width: 700px;
+    margin: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #303138;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #111111;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 19px;
+}
+
+header h1 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.status {
+    font-size: 12px;
+    color: #64cf91;
+    margin-top: 5px;
+}
+
+main {
+    flex: 1;
+    padding: 35px 0;
+}
+
+.welcome {
+    text-align: center;
+    margin-top: 65px;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #a4a5ad;
+    line-height: 1.6;
+}
+
+.message {
+    padding: 14px 17px;
+    margin: 12px 0;
+    border-radius: 16px;
+    line-height: 1.5;
+    max-width: 90%;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #303b55;
+    margin-left: auto;
+}
+
+.ai {
+    background: #25262c;
+    margin-right: auto;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background: #24252b;
+    border: 1px solid #3b3c44;
+    border-radius: 18px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    color: #777983;
+    text-align: center;
+    font-size: 11px;
+    padding: 15px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+    <div class="logo">V</div>
+    <div>
+        <h1>VLAD AI</h1>
+        <div class="status">● Personal AI Assistant</div>
+    </div>
+</header>
+
+<main id="chat">
+    <div class="welcome" id="welcome">
+        <h2>Привет!</h2>
+        <p>
+            Я VLAD AI — твой персональный помощник.
+            <br>
+            Здесь начинается наша работа.
+        </p>
+    </div>
+</main>
+
+<form id="chatForm">
+    <input
+        id="userInput"
+        type="text"
+        placeholder="Напиши сообщение..."
+        autocomplete="off"
+        required
+    >
+    <button type="submit">➤</button>
+</form>
+
+<footer>
+    VLAD AI · Personal Assistant · Prototype 0.1
+</footer>
+
+</div>
+
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    welcome.style.display = "none";
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = text;
+
+    chat.appendChild(userMessage);
+
+    const aiMessage = document.createElement("div");
+    aiMessage.className = "message ai";
+    aiMessage.textContent =
+        "Сообщение получено. Подключение настоящего ИИ и долговременной памяти будет следующим этапом разработки.";
+
+    chat.appendChild(aiMessage);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+});
+</script>
+
+</body>
+</html>
